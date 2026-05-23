@@ -1,5 +1,12 @@
 # Next Actions
 
+Current rebuilt instance status, 2026-05-23:
+
+- ROCm: `7.0.51831`
+- PyTorch: `2.10.0+rocm7.0`
+- Transformers: `5.9.0`
+- HF smoke, tiny eval, and tiny SFT pass.
+
 ## Larger Cheap SFT Pilots
 
 ```bash

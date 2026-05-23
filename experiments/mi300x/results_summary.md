@@ -38,3 +38,17 @@ Full SFT is feasible on one MI300X. LoRA is trivial. From-scratch pretraining is
 - CoT SFT: 20 steps, train-limit 256, batch 2, max length 768, lr `1e-5`, elapsed `8.9s`, loss `1.05 -> 1.03`. Eval first 10 GSM8K cot stayed `6/10`.
 
 These were pipeline tests. Too small to judge quality.
+
+## 2026-05-23 Rebuild Smoke
+
+New image had ROCm `7.0.51831`. Working stack:
+
+- `torch 2.10.0+rocm7.0`
+- `transformers 5.9.0`
+- GPU: `AMD Instinct MI300X VF`
+
+Smoke results:
+
+- HF inference passed with `sapientinc/HRM-Text-1B`, `attn_impl=sdpa`.
+- GSM8K `synth_cot`, first 5 test examples, `max_new_tokens=128`: `3/5`.
+- Direct-final SFT smoke, 5 steps, train-limit 64: loss `0.501 -> 0.156`.

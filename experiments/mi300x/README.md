@@ -5,7 +5,9 @@ These notes/scripts came from a quick MI300X exploration session.
 ## State
 
 - HF `sapientinc/HRM-Text-1B` works on AMD MI300X through Transformers.
-- Tested stack: `torch 2.12.0+rocm7.2`, `transformers 5.9.0`.
+- Tested stacks:
+  - `torch 2.12.0+rocm7.2`, `transformers 5.9.0`
+  - `torch 2.10.0+rocm7.0`, `transformers 5.9.0`
 - HF attention implementation: `sdpa`.
 - Max context: 4096.
 - Repo-native FlashAttention 3 path is CUDA/Hopper oriented.
@@ -30,6 +32,10 @@ Same data. Same train budget. Same eval.
 ## Results So Far
 
 See `results_summary.md`.
+
+## Latest Rebuild
+
+The 2026-05-23 instance came with ROCm 7.0, not 7.2. Matching it with `torch==2.10.0+rocm7.0` worked. HF smoke, tiny GSM8K eval, and tiny SFT smoke passed.
 
 ## Scripts
 

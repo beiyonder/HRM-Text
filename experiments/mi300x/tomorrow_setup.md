@@ -36,7 +36,7 @@ rocm-smi
 python3 --version
 ```
 
-Expected: MI300X visible, ROCm around 7.2, Python 3.12 on Ubuntu 24.04 image.
+Expected: MI300X visible, Python 3.12 on Ubuntu 24.04 image. ROCm may be 7.0 or 7.2 depending on the image.
 
 ## 4. Venv
 
@@ -48,8 +48,23 @@ python3 -m venv --clear /root/hrm-venv
 
 ## 5. PyTorch ROCm And HF Stack
 
+Pick the PyTorch wheel that matches `/opt/rocm/bin/hipcc --version`.
+
+For ROCm 7.2:
+
 ```bash
 /root/hrm-venv/bin/python -m pip install torch==2.12.0+rocm7.2 --index-url https://download.pytorch.org/whl/rocm7.2
+```
+
+For ROCm 7.0:
+
+```bash
+/root/hrm-venv/bin/python -m pip install torch==2.10.0+rocm7.0 --index-url https://download.pytorch.org/whl/rocm7.0
+```
+
+Then install the HF stack:
+
+```bash
 /root/hrm-venv/bin/python -m pip install transformers==5.9.0 accelerate safetensors datasets
 ```
 
