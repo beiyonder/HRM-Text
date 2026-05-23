@@ -6,6 +6,18 @@ Current rebuilt instance status, 2026-05-23:
 - PyTorch: `2.10.0+rocm7.0`
 - Transformers: `5.9.0`
 - HF smoke, tiny eval, and tiny SFT pass.
+- 200-step SFT pair also completed. Results: base direct `69/100`, direct-final SFT `67/100`, base CoT `75/100`, CoT SFT `77/100`.
+
+## Next Hypothesis Check
+
+The first crude GSM8K run favors visible CoT. Need test if direct-final failed because of the idea or because of setup.
+
+Try:
+
+- Direct-final with lower lr, e.g. `3e-6`.
+- Direct-final with `synth_cot` condition but final-only target.
+- More than 200 steps with validation checkpoints.
+- A non-GSM8K symbolic/reasoning dataset where final answers are easy to verify.
 
 ## Larger Cheap SFT Pilots
 

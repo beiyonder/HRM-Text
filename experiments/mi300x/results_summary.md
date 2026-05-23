@@ -52,3 +52,21 @@ Smoke results:
 - HF inference passed with `sapientinc/HRM-Text-1B`, `attn_impl=sdpa`.
 - GSM8K `synth_cot`, first 5 test examples, `max_new_tokens=128`: `3/5`.
 - Direct-final SFT smoke, 5 steps, train-limit 64: loss `0.501 -> 0.156`.
+
+## 200-Step GSM8K SFT Pair
+
+Same first 100 GSM8K test examples.
+
+| Model | Prompt | Accuracy |
+| --- | --- | ---: |
+| Base | direct | 69/100 |
+| Direct-final SFT 200 | direct | 67/100 |
+| Base | cot | 75/100 |
+| CoT SFT 200 | cot | 77/100 |
+
+Training runs:
+
+- Direct-final SFT: 200 steps, train-limit 1024, batch 8, max length 384, lr `1e-5`, loss `0.367 -> 0.103`, elapsed `49.5s`.
+- CoT SFT: 200 steps, train-limit 1024, batch 4, max length 768, lr `1e-5`, loss `1.433 -> 0.524`, elapsed `50.6s`.
+
+Early read: CoT SFT helped a bit on GSM8K. Direct-final SFT hurt a bit. This does not kill the latent-answer idea, but the first crude direct-final setup is not enough.
